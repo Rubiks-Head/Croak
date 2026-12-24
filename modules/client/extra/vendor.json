@@ -1,0 +1,39 @@
+{
+  "comment": "Pinned upstream codec tarballs; SHA-256 verified, no vendored fork or patches.",
+  "deps": [
+    {
+      "name": "brotli",
+      "project": "google/brotli",
+      "ref": "v1.1.0",
+      "url": "https://codeload.github.com/google/brotli/tar.gz/refs/tags/v1.1.0",
+      "sha256": "e720a6ca29428b803f4ad165371771f5398faba397edf6778837a18599ea13ff",
+      "sourceDir": "brotli-1.1.0",
+      "cmakeSource": ".",
+      "buildDir": "codec-build/brotli",
+      "includeDir": "c/include",
+      "cmakeArgs": ["-DBUILD_SHARED_LIBS=OFF", "-DBROTLI_DISABLE_TESTS=ON"],
+      "targets": ["brotlienc", "brotlidec", "brotlicommon"],
+      "libs": ["libbrotlienc.a", "libbrotlidec.a", "libbrotlicommon.a"],
+      "requiredLibs": 3
+    },
+    {
+      "name": "zstd",
+      "project": "facebook/zstd",
+      "ref": "v1.5.7",
+      "url": "https://codeload.github.com/facebook/zstd/tar.gz/refs/tags/v1.5.7",
+      "sha256": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+      "sourceDir": "zstd-1.5.7",
+      "extractExclude": ["*/tests/cli-tests/bin/*"],
+      "cmakeSource": "build/cmake",
+      "buildDir": "codec-build/zstd",
+      "libSubdir": "lib",
+      "includeDir": "lib",
+      "cmakeArgs": ["-DZSTD_BUILD_STATIC=ON", "-DZSTD_BUILD_SHARED=OFF",
+        "-DZSTD_BUILD_PROGRAMS=OFF", "-DZSTD_BUILD_TESTS=OFF",
+        "-DZSTD_MULTITHREAD_SUPPORT=OFF"],
+      "targets": ["libzstd_static"],
+      "libs": ["libzstd.a", "libzstd_static.a"],
+      "requiredLibs": 1
+    }
+  ]
+}

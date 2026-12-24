@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-24T23:00:17.203Z",
+  "target": "https://www.google.com/",
+  "transport": "/croak.wasm.js",
+  "architecture": "single file browser-terminated E2E TLS over Wisp v2 (BoringSSL WASM + inline WebPKI roots, no Croak server)",
+  "passed": true,
+  "croakWasm": true,
+  "croakBundle": true,
+  "wispWS": [
+    "ws://127.0.0.1:8090/wisp/"
+  ],
+  "legacyAssets": [],
+  "artifactHashes": {
+    "croak.wasm.js": "2200da97c44d023302a9d33fa87af02633b315bfb9462d2bc32ad0cc6dba7467",
+    "croak-e2e.mjs": "796a0d2d264a98d8877c2e18b79455ab2b4a1861cf64b52ba7ad5b5eabe99b8a",
+    "croak-full.wasm": "a305b0444cd75cac6015cbf981b1b83363d3aa48c8214c868106a43d48a4dfb7",
+    "croak.wasm": "1e1c1aa1a1b76371e50926e6908472b81299cc72460efaebe8f60e091ad94095"
+  },
+  "title": "Google",
+  "body": "",
+  "frameSrc": "http://127.0.0.1:8095/~/sj/rxk0a0zw/hdw5c3ns/https%3A%2F%2Fwww.google.com%2F",
+  "consoleErrors": []
+}

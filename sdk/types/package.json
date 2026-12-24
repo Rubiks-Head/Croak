@@ -1,0 +1,61 @@
+{
+  "name": "@croak/sdk",
+  "version": "0.50.0-alpha",
+  "description": "Stable TypeScript declarations and package metadata for the Croak TLS/QUIC/HTTP3 WASM SDK",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "keywords": [
+    "croak",
+    "wasm",
+    "wasi",
+    "tls",
+    "quic",
+    "http3",
+    "qpack",
+    "scramjet",
+    "sdk",
+    "typescript"
+  ],
+  "main": "./index.d.ts",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.d.ts"
+    },
+    "./wasm": {
+      "types": "./croak-wasm.d.ts",
+      "default": "./croak-wasm.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "croak-wasm.d.ts",
+    "package.json",
+    "README.md"
+  ],
+  "scripts": {
+    "verify:exports": "node scripts/verify-exports.mjs",
+    "test": "node --experimental-strip-types sdk.test.ts",
+    "verify": "npm run verify:exports && npm test"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "croak": {
+    "stability": "alpha",
+    "sdkVersion": "0.50.0-alpha",
+    "abiVersion": "0x00010000",
+    "wasm": {
+      "core": "../../dist/croak.wasm",
+      "full": "../../dist/croak-full.wasm"
+    },
+    "exports": {
+      "coreFunctions": 8,
+      "fullFunctions": 35,
+      "wasiImports": 2
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "upstream": "https://github.com/google/boringssl",
+  "ref": "887a56d68bdec6e6b5c7e50d8039aa0a6b958a68",
+  "sha256": "f5954559b3af33f9e570d747b2403de1e76e5c3016723ab71db923c6786cf810",
+  "note": "Upstream BoringSSL, unmodified. Update by running `node tools/update-boringssl.mjs --check`, then pin the new ref + sha256 here and rebuild."
+}
