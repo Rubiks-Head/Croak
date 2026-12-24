@@ -1,0 +1,607 @@
+{
+  "at": "2026-12-24T21:38:16.006Z",
+  "metadata": {
+    "name": "final-optimization",
+    "at": "2026-12-24T21:38:14.007Z",
+    "node": "v26.7.0",
+    "platform": "win32 10.0.26300 x64",
+    "cpuCount": 6,
+    "cpuModel": "Intel(R) Core(TM) 7 350",
+    "totalMemoryGiB": 15.64,
+    "rounds": {
+      "coldInit": 100,
+      "warmInit": 100,
+      "ctxNew": 20,
+      "caLoad": 20,
+      "handshakeSerial": 40,
+      "handshakeConcurrent": 20,
+      "stream2MiB": 5,
+      "allocatorCycles": 200
+    },
+    "warmup": 4,
+    "excludedWarmup": 4,
+    "failures": 0,
+    "excludedCaptcha": 0,
+    "flags": {
+      "rounds": null,
+      "warmup": null,
+      "requireQuiet": false,
+      "quietCpuMax": 40,
+      "quietLagMax": 30
+    },
+    "handshakeWarmup": 3,
+    "streamWarmup": 1,
+    "eventDrivenStreamCompletion": true
+  },
+  "rawWasmBinarySize": {
+    "coreBytes": 383573,
+    "fullBytes": 670588
+  },
+  "brotliCompressedSize": {
+    "coreBytes": 76177,
+    "fullBytes": 232109,
+    "caBundleBytes": 120438
+  },
+  "coldInitializationTimeMs": {
+    "n": 100,
+    "mean": 3.469,
+    "p50": 3.394,
+    "p90": 4.545,
+    "p95": 4.906,
+    "p99": 6.242,
+    "min": 1.884,
+    "max": 6.345,
+    "stddev": 0.91,
+    "ci95": [
+      3.29,
+      3.647
+    ],
+    "ci95HalfWidth": 0.178
+  },
+  "warmInitializationTimeMs": {
+    "n": 100,
+    "mean": 0.487,
+    "p50": 0.419,
+    "p90": 0.724,
+    "p95": 1.619,
+    "p99": 2.203,
+    "min": 0.135,
+    "max": 2.491,
+    "stddev": 0.444,
+    "ci95": [
+      0.4,
+      0.574
+    ],
+    "ci95HalfWidth": 0.087
+  },
+  "tlsContextCreateMs": {
+    "n": 20,
+    "mean": 0.093,
+    "p50": 0.043,
+    "p90": 0.053,
+    "p95": 0.109,
+    "p99": 0.931,
+    "min": 0.023,
+    "max": 1.137,
+    "stddev": 0.246,
+    "ci95": [
+      -0.022,
+      0.208
+    ],
+    "ci95HalfWidth": 0.115
+  },
+  "caBundleLoadMs": {
+    "n": 20,
+    "mean": 1.432,
+    "p50": 1.148,
+    "p90": 2.111,
+    "p95": 2.995,
+    "p99": 3.573,
+    "min": 0.878,
+    "max": 3.718,
+    "stddev": 0.756,
+    "ci95": [
+      1.078,
+      1.786
+    ],
+    "ci95HalfWidth": 0.354
+  },
+  "peakMemoryConsumption": {
+    "wasmHeapCapacityBytes": 20971520,
+    "wasmPeakBrkBytes": 442160,
+    "processRssBytes": 0
+  },
+  "idleMemoryConsumption": {
+    "wasmUsedBytes": 8368,
+    "wasmFreeBytes": 576,
+    "wasmBrkBytes": 8944,
+    "wasmCapacityBytes": 20971520
+  },
+  "requestThroughput": {
+    "nativeRelayReqPerSec": 26.569,
+    "soakReqPerSec": 667.41,
+    "browserAB": {
+      "libcurl": {
+        "wall": {
+          "n": 20,
+          "mean": 135.8,
+          "p50": 111,
+          "p95": 216,
+          "min": 94,
+          "max": 216
+        },
+        "ttfb": {
+          "n": 7,
+          "mean": 50,
+          "p50": 30,
+          "p95": 116,
+          "min": 0,
+          "max": 116
+        },
+        "total": {
+          "n": 7,
+          "mean": 51,
+          "p50": 33,
+          "p95": 117,
+          "min": 0,
+          "max": 117
+        }
+      },
+      "croak": {
+        "wall": {
+          "n": 20,
+          "mean": 114.8,
+          "p50": 109,
+          "p95": 189,
+          "min": 93,
+          "max": 189
+        },
+        "ttfb": null,
+        "total": null
+      }
+    }
+  },
+  "concurrentConnectionPerformance": {
+    "soakClients": 16,
+    "soakMaxInFlight": 4,
+    "soakRequests": 2400,
+    "soakSucceeded": 2396,
+    "soakFailed": 0,
+    "soakLatencyMs": {
+      "count": 2396,
+      "p50": 50,
+      "p95": 171,
+      "p99": 225,
+      "mean": 70.55,
+      "max": 308
+    },
+    "wasmTlsHandshakeSerialMs": {
+      "n": 40,
+      "mean": 3.768,
+      "p50": 3.47,
+      "p90": 4.878,
+      "p95": 5.111,
+      "p99": 6.356,
+      "min": 2.546,
+      "max": 7.066,
+      "stddev": 0.93,
+      "ci95": [
+        3.48,
+        4.057
+      ],
+      "ci95HalfWidth": 0.288
+    },
+    "wasmTlsHandshake20ConcurrentMs": {
+      "n": 20,
+      "mean": 46.29,
+      "p50": 42.701,
+      "p90": 71.251,
+      "p95": 75.241,
+      "p99": 79.567,
+      "min": 25.616,
+      "max": 80.649,
+      "stddev": 17.542,
+      "ci95": [
+        38.08,
+        54.5
+      ],
+      "ci95HalfWidth": 8.21
+    }
+  },
+  "tlsHandshakeLatency": {
+    "serialMs": {
+      "n": 40,
+      "mean": 3.768,
+      "p50": 3.47,
+      "p90": 4.878,
+      "p95": 5.111,
+      "p99": 6.356,
+      "min": 2.546,
+      "max": 7.066,
+      "stddev": 0.93,
+      "ci95": [
+        3.48,
+        4.057
+      ],
+      "ci95HalfWidth": 0.288
+    },
+    "concurrent20Ms": {
+      "n": 20,
+      "mean": 46.29,
+      "p50": 42.701,
+      "p90": 71.251,
+      "p95": 75.241,
+      "p99": 79.567,
+      "min": 25.616,
+      "max": 80.649,
+      "stddev": 17.542,
+      "ci95": [
+        38.08,
+        54.5
+      ],
+      "ci95HalfWidth": 8.21
+    }
+  },
+  "streamingPerformance": {
+    "e2eTls2MiB": [
+      {
+        "bytes": 2097196,
+        "elapsedMs": 61.51,
+        "mbps": 272.77
+      },
+      {
+        "bytes": 2097196,
+        "elapsedMs": 58.43,
+        "mbps": 287.16
+      },
+      {
+        "bytes": 2097196,
+        "elapsedMs": 60.73,
+        "mbps": 276.27
+      },
+      {
+        "bytes": 2097196,
+        "elapsedMs": 56.16,
+        "mbps": 298.72
+      },
+      {
+        "bytes": 2097196,
+        "elapsedMs": 61.23,
+        "mbps": 274
+      }
+    ],
+    "elapsedMs": {
+      "n": 5,
+      "mean": 59.612,
+      "p50": 60.73,
+      "p90": 61.398,
+      "p95": 61.454,
+      "p99": 61.499,
+      "min": 56.16,
+      "max": 61.51,
+      "stddev": 2.279,
+      "ci95": [
+        56.782,
+        62.442
+      ],
+      "ci95HalfWidth": 2.83
+    },
+    "mbps": {
+      "n": 5,
+      "mean": 281.784,
+      "p50": 276.27,
+      "p90": 294.096,
+      "p95": 296.408,
+      "p99": 298.258,
+      "min": 272.77,
+      "max": 298.72,
+      "stddev": 11.045,
+      "ci95": [
+        268.072,
+        295.496
+      ],
+      "ci95HalfWidth": 13.712
+    },
+    "meanMbps": 281.78,
+    "soakThroughputReqPerSec": 667.41
+  },
+  "memoryLeakTesting": {
+    "allocator200Cycles": {
+      "cycles": 200,
+      "capacityBytes": 20971520,
+      "initial": {
+        "cycle": 0,
+        "used": 656,
+        "free": 28704,
+        "brk": 29360,
+        "capacity": 20971520
+      },
+      "final": {
+        "used": 656,
+        "free": 28704,
+        "brk": 29360,
+        "capacity": 20971520
+      },
+      "trace": [
+        {
+          "cycle": 0,
+          "used": 656,
+          "free": 28704,
+          "brk": 29360,
+          "capacity": 20971520
+        },
+        {
+          "cycle": 1,
+          "used": 656,
+          "free": 28704,
+          "brk": 29360,
+          "capacity": 20971520
+        },
+        {
+          "cycle": 9,
+          "used": 656,
+          "free": 28704,
+          "brk": 29360,
+          "capacity": 20971520
+        },
+        {
+          "cycle": 49,
+          "used": 656,
+          "free": 28704,
+          "brk": 29360,
+          "capacity": 20971520
+        },
+        {
+          "cycle": 99,
+          "used": 656,
+          "free": 28704,
+          "brk": 29360,
+          "capacity": 20971520
+        },
+        {
+          "cycle": 199,
+          "used": 656,
+          "free": 28704,
+          "brk": 29360,
+          "capacity": 20971520
+        }
+      ],
+      "checks": {
+        "accountingConsistent": true,
+        "brkBoundedDuring": true,
+        "freeListNonEmpty": true,
+        "usedBoundedDuring": true,
+        "capacity20MiB": true,
+        "finalBrkUnder256KiB": true,
+        "finalUsedUnder128KiB": true
+      },
+      "passed": true
+    },
+    "soakRssGrowthBytes": -53248,
+    "wasmTls200Cycles": {
+      "start": {
+        "used": 8864,
+        "free": 433296,
+        "brk": 442160,
+        "capacity": 20971520
+      },
+      "end": {
+        "used": 8864,
+        "free": 433296,
+        "brk": 442160,
+        "capacity": 20971520
+      },
+      "brkGrowthBytes": 0
+    }
+  },
+  "protocolConformanceTesting": {
+    "verdict": "11/11",
+    "conformanceTotalChecks": 9621,
+    "vectorPass": 578,
+    "vectorFail": 0,
+    "negativeChecks": 35,
+    "knownGaps": 1,
+    "fuzzIterations": 100000,
+    "fuzzCrashes": 0
+  },
+  "totalDistSizes": {
+    "croak": [
+      {
+        "label": "croak-e2e.mjs",
+        "path": "C:\\Users\\jg082\\Downloads\\Cloud\\Croak\\dist\\croak-e2e.mjs",
+        "bytes": 67130,
+        "gzipBytes": 0,
+        "brotliBytes": 13759,
+        "sha256": "924a489d3c670e75fadedae86e1189e9df87a9441ffe721b966b11f68fd015b2"
+      },
+      {
+        "label": "croak-full.wasm",
+        "path": "C:\\Users\\jg082\\Downloads\\Cloud\\Croak\\dist\\croak-full.wasm",
+        "bytes": 670588,
+        "gzipBytes": 0,
+        "brotliBytes": 232109,
+        "sha256": "a305b0444cd75cac6015cbf981b1b83363d3aa48c8214c868106a43d48a4dfb7"
+      },
+      {
+        "label": "cacert.pem",
+        "path": "C:\\Users\\jg082\\Downloads\\Cloud\\Croak\\dist\\cacert.pem",
+        "bytes": 189475,
+        "gzipBytes": 0,
+        "brotliBytes": 101511,
+        "sha256": "e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12"
+      },
+      {
+        "label": "cacert.bin",
+        "path": "C:\\Users\\jg082\\Downloads\\Cloud\\Croak\\dist\\cacert.bin",
+        "bytes": 120438,
+        "gzipBytes": 0,
+        "brotliBytes": 85211,
+        "sha256": "5b5269f4a47f06c55c6b6517c8b029dc75bc0ac78a8cb7c1897a37193e947dff"
+      }
+    ],
+    "libcurl": [
+      {
+        "label": "libcurl-transport/index.mjs",
+        "path": "C:\\Users\\jg082\\AppData\\Local\\Temp\\opencode\\sj-demo\\node_modules\\@mercuryworkshop\\libcurl-transport\\dist\\index.mjs",
+        "bytes": 2117662,
+        "gzipBytes": 0,
+        "brotliBytes": 723586,
+        "sha256": "3ca79628e57f9b914539fb2c3ccffc7285d08ccd1f48b9490f122b9b51385f35"
+      },
+      {
+        "label": "libcurl_full.js",
+        "path": "C:\\Users\\jg082\\Downloads\\Cloud\\Croak\\bench\\vendor\\package\\libcurl_full.js",
+        "bytes": 2065318,
+        "gzipBytes": 0,
+        "brotliBytes": 714221,
+        "sha256": "d36edbed894bcb79398cfda35e12388f79fe8db4d2fb62576d711285333e5172"
+      },
+      {
+        "label": "libcurl.js",
+        "path": "C:\\Users\\jg082\\Downloads\\Cloud\\Croak\\bench\\vendor\\package\\libcurl.js",
+        "bytes": 186115,
+        "gzipBytes": 0,
+        "brotliBytes": 42155,
+        "sha256": "549dda2030eeaca0740247b2e3f2ad4ff8e5d3d08fe42a783b0468d355f56e93"
+      },
+      {
+        "label": "libcurl.wasm",
+        "path": "C:\\Users\\jg082\\Downloads\\Cloud\\Croak\\bench\\vendor\\package\\libcurl.wasm",
+        "bytes": 1407988,
+        "gzipBytes": 0,
+        "brotliBytes": 527607,
+        "sha256": "6a7d769e903e65d93d0f6103fd4632a11368d3ab1868aa3d0abcef47a117030a"
+      }
+    ],
+    "croakTotal": {
+      "bytes": 1047631,
+      "brotliBytes": 432590
+    },
+    "libcurlTotal": {
+      "bytes": 5777083,
+      "brotliBytes": 2007569
+    }
+  },
+  "browserABFinalRun": {
+    "libcurl": {
+      "wall": {
+        "n": 80,
+        "mean": 119.25,
+        "p50": 79,
+        "p90": 199.9,
+        "p95": 289.7,
+        "p99": 332.54,
+        "min": 63,
+        "max": 391,
+        "stddev": 70.024,
+        "ci95": [
+          103.905,
+          134.595
+        ],
+        "ci95HalfWidth": 15.345
+      },
+      "ttfb": {
+        "n": 20,
+        "mean": 0.3,
+        "p50": 0,
+        "p90": 1,
+        "p95": 1.05,
+        "p99": 1.81,
+        "min": 0,
+        "max": 2,
+        "stddev": 0.571,
+        "ci95": [
+          0.033,
+          0.567
+        ],
+        "ci95HalfWidth": 0.267
+      },
+      "total": {
+        "n": 20,
+        "mean": 0.8,
+        "p50": 1,
+        "p90": 1,
+        "p95": 1.1,
+        "p99": 2.62,
+        "min": 0,
+        "max": 3,
+        "stddev": 0.696,
+        "ci95": [
+          0.474,
+          1.126
+        ],
+        "ci95HalfWidth": 0.326
+      },
+      "fails": 0,
+      "captchaFails": 0,
+      "warmupExcluded": 3,
+      "wallCv": 0.587,
+      "highVariance": true,
+      "zeroStats": false
+    },
+    "croak": {
+      "wall": {
+        "n": 80,
+        "mean": 122.7,
+        "p50": 99.5,
+        "p90": 171.2,
+        "p95": 206,
+        "p99": 366.11,
+        "min": 63,
+        "max": 754,
+        "stddev": 84.45,
+        "ci95": [
+          104.194,
+          141.206
+        ],
+        "ci95HalfWidth": 18.506
+      },
+      "ttfb": {
+        "n": 26,
+        "mean": 33.654,
+        "p50": 21.5,
+        "p90": 66,
+        "p95": 67.75,
+        "p99": 77.75,
+        "min": 8,
+        "max": 81,
+        "stddev": 24.273,
+        "ci95": [
+          23.847,
+          43.46
+        ],
+        "ci95HalfWidth": 9.806
+      },
+      "total": {
+        "n": 23,
+        "mean": 33.217,
+        "p50": 18,
+        "p90": 72.8,
+        "p95": 78.4,
+        "p99": 79,
+        "min": 9,
+        "max": 79,
+        "stddev": 26.763,
+        "ci95": [
+          21.643,
+          44.791
+        ],
+        "ci95HalfWidth": 11.574
+      },
+      "fails": 0,
+      "captchaFails": 0,
+      "warmupExcluded": 3,
+      "wallCv": 0.688,
+      "highVariance": true,
+      "zeroStats": false
+    }
+  },
+  "browserABRunHealth": {
+    "status": "warn",
+    "reasons": [
+      "CPU not quiet: CPU 50.6% > 40%",
+      "libcurl high wall CV=0.587",
+      "croak high wall CV=0.688"
+    ]
+  }
+}

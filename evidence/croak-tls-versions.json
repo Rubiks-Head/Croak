@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-24T23:16:49.349Z",
+  "suite": "tests/tls/tls-versions.mjs",
+  "architecture": "separate TLS 1.2/1.3 verification of browser BoringSSL WASM with Wisp v2 E2E tunnel",
+  "passed": true,
+  "tlsVersions": [
+    "TLSv1.2",
+    "TLSv1.3"
+  ],
+  "assertions": 27,
+  "checks": [
+    "SSL_VERIFY_PEER + SSL_set1_host",
+    "DER CA bundle load from dist/cacert.bin",
+    "ALPN negotiation",
+    "HTTP plaintext roundtrip",
+    "TLS session resumption",
+    "wrong hostname rejection",
+    "PEM loader backward compatibility"
+  ],
+  "artifactHashes": {
+    "croak.wasm.js": "2200da97c44d023302a9d33fa87af02633b315bfb9462d2bc32ad0cc6dba7467",
+    "croak-e2e.mjs": "796a0d2d264a98d8877c2e18b79455ab2b4a1861cf64b52ba7ad5b5eabe99b8a",
+    "croak-full.wasm": "a305b0444cd75cac6015cbf981b1b83363d3aa48c8214c868106a43d48a4dfb7",
+    "croak.wasm": "1e1c1aa1a1b76371e50926e6908472b81299cc72460efaebe8f60e091ad94095"
+  }
+}
