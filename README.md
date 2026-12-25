@@ -1,4 +1,5 @@
-# Croak
+<img width="100%" height="1344" alt="image" src="https://github.com/user-attachments/assets/3fc5aff5-7b74-4774-80c3-f7f0f860bf64"/>
+
 
 Croak is a small C++17 TLS, QUIC and HTTP engine. It also ships a browser ProxyTransport for Scramjet.
 
