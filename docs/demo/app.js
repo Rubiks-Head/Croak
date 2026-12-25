@@ -1,23 +1,19 @@
-import { BareMuxConnection } from "/vendor/baremux/index.mjs";
-
+const BASE = new URL("./", location.href).href;
 const form = document.getElementById("form");
-const engineInput = document.getElementById("engine");
-const transportInput = document.getElementById("transport");
-const transportRow = document.getElementById("transport-row");
+const handlerInput = document.getElementById("handler");
+const tlsInput = document.getElementById("tls");
+const tlsRow = document.getElementById("tls-row");
 const endpointInput = document.getElementById("endpoint");
 const targetInput = document.getElementById("target");
 const statusArea = document.getElementById("status");
 const viewBox = document.getElementById("view-box");
 
-const defaultEndpoint = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/wisp/`;
-endpointInput.value = defaultEndpoint;
-
 function log(message) {
   statusArea.textContent += `${message}\n`;
 }
 
-function syncMode() {
-  transportRow.hidden = engineInput.value === "dynamo";
+function syncHandler() {
+  tlsRow.hidden = handlerInput.value === "dynamo";
 }
 
 function checkEndpoint(value) {
@@ -25,18 +21,12 @@ function checkEndpoint(value) {
   try {
     url = new URL(value.trim());
   } catch {
-    throw new Error("Relay endpoint is not a valid URL.");
+    throw new Error("Wisp server is not a valid URL.");
   }
   if (url.protocol !== "ws:" && url.protocol !== "wss:") {
-    throw new Error("Relay endpoint must start with ws:// or wss://.");
+    throw new Error("Wisp server must start with ws:// or wss://.");
   }
-  if (!url.pathname.endsWith("/")) {
-    throw new Error("Relay endpoint must end with a slash.");
-  }
-  const local = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-  if (url.host === location.host && !local) {
-    throw new Error("GitHub Pages has no relay. Enter your own ws:// or wss:// Wisp endpoint.");
-  }
+  if (!url.pathname.endsWith("/")) url.pathname += "/";
   return url.href;
 }
 
@@ -50,30 +40,14 @@ function checkTarget(value) {
   }
 }
 
-async function waitActive(reg) {
-  const sw = reg.installing || reg.waiting || reg.active;
-  if (sw && sw.state !== "activated") {
-    await new Promise((resolve, reject) => {
-      const done = () => {
-        if (sw.state === "activated") {
-          sw.removeEventListener("statechange", done);
-          resolve();
-        } else if (sw.state === "redundant") {
-          sw.removeEventListener("statechange", done);
-          reject(new Error("Service worker failed to activate."));
-        }
-      };
-      sw.addEventListener("statechange", done);
-      done();
+async function waitController() {
+  while (!navigator.serviceWorker.controller) {
+    await new Promise((resolve) => {
+      navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true });
+      setTimeout(resolve, 500);
     });
   }
-}
-
-async function waitController() {
-  if (navigator.serviceWorker.controller) return;
-  await new Promise((resolve) => {
-    navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true });
-  });
+  return navigator.serviceWorker.controller;
 }
 
 async function unregisterOther(which) {
@@ -86,63 +60,76 @@ async function unregisterOther(which) {
   }
 }
 
-function transportConfig(wisp) {
-  const choice = transportInput.value;
-  if (choice === "epoxy") return { path: "/vendor/epoxy/index.mjs", args: [{ wisp }] };
-  if (choice === "croak") return { path: "/vendor/croak/croak.mjs", args: [{ endpoint: wisp }] };
-  return { path: "/vendor/libcurl/index.mjs", args: [{ websocket: wisp }] };
+async function createTransport(wisp) {
+  const choice = tlsInput.value;
+  if (choice === "croak") {
+    const { Croak } = await import(new URL("vendor/croak/croak.wasm.js", BASE));
+    return new Croak({ endpoint: wisp });
+  }
+  if (choice === "epoxy") {
+    const { default: Epoxy } = await import(new URL("vendor/epoxy/index.mjs", BASE));
+    return new Epoxy({ wisp });
+  }
+  const { default: Libcurl } = await import(new URL("vendor/libcurl/scramjet.mjs", BASE));
+  return new Libcurl({ websocket: wisp });
 }
 
 async function runScramjet(wisp, target) {
-  const { ScramjetController } = $scramjetLoadController();
-  const controller = new ScramjetController({
-    serviceworker: "/sw.js",
-    files: {
-      wasm: "/vendor/scramjet/scramjet.wasm.wasm",
-      all: "/vendor/scramjet/scramjet.all.js",
-      sync: "/vendor/scramjet/scramjet.sync.js",
+  await navigator.serviceWorker.register(new URL("sw.js", BASE), {
+    scope: BASE,
+    updateViaCache: "none",
+  });
+  const sw = await waitController();
+  const transport = await createTransport(wisp);
+  const controller = new $scramjetController.Controller({
+    config: {
+      prefix: new URL("~/sj/", BASE).pathname,
+      scramjetPath: `${BASE}vendor/scramjet2/scramjet.js`,
+      injectPath: `${BASE}vendor/scramjet2/controller.inject.js`,
+      wasmPath: `${BASE}vendor/scramjet2/scramjet.wasm`,
+      virtualWasmPath: "scramjet.wasm.js",
+    },
+    serviceworker: sw,
+    transport,
+    scramjetConfig: {
+      flags: {
+        ...$scramjet.defaultConfigDev.flags,
+        allowFailedIntercepts: true,
+      },
     },
   });
-  await controller.init();
-  const reg = await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
-  await waitActive(reg);
-  await waitController();
-  const connection = new BareMuxConnection("/vendor/baremux/worker.js");
-  const config = transportConfig(wisp);
-  if ((await connection.getTransport()) !== config.path) {
-    await connection.setTransport(config.path, config.args);
-  }
-  log(`Scramjet ready with ${transportInput.value} over ${wisp}`);
-  const frame = controller.createFrame();
-  frame.frame.id = "view";
-  viewBox.replaceChildren(frame.frame);
+  await controller.wait();
+  log(`Scramjet ready with ${tlsInput.value} over ${wisp}`);
+  const el = document.createElement("iframe");
+  viewBox.replaceChildren(el);
+  const frame = controller.createFrame(el);
   frame.go(target);
 }
 
 async function runDynamo(wisp, target) {
-  const { Dynamo } = await import("/vendor/dynamo/host.mjs");
+  const { Dynamo } = await import(new URL("vendor/dynamo/host.mjs", BASE));
   const originalRegister = Dynamo.register;
   Dynamo.register = async (script, scope) => {
-    const url = new URL(script, location.origin);
-    url.pathname = "/vendor/dynamo/sw-croak.js";
+    const url = new URL(new URL("vendor/dynamo/sw-croak.js", BASE).href);
     url.searchParams.set("endpoint", wisp);
     return originalRegister(url.pathname + url.search, scope);
   };
   let dy;
   try {
-    dy = new Dynamo({ base: "/vendor/dynamo/", codec: "plain", transport: "auto" });
+    dy = new Dynamo({ base: new URL("vendor/dynamo/", BASE).pathname, codec: "plain", transport: "auto" });
     await dy.ready;
   } finally {
     Dynamo.register = originalRegister;
   }
   log(`Dynamo ready with Croak over ${wisp}`);
-  const frame = dy.frame(document.getElementById("view"));
+  const el = document.createElement("iframe");
+  viewBox.replaceChildren(el);
+  const frame = dy.frame(el);
   frame.go(target);
 }
 
-engineInput.addEventListener("change", syncMode);
-syncMode();
-log(`Default endpoint: ${defaultEndpoint}`);
+handlerInput.addEventListener("change", syncHandler);
+syncHandler();
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -150,8 +137,8 @@ form.addEventListener("submit", async (event) => {
     const wisp = checkEndpoint(endpointInput.value);
     const target = checkTarget(targetInput.value);
     log("Starting...");
-    await unregisterOther(engineInput.value);
-    if (engineInput.value === "dynamo") await runDynamo(wisp, target);
+    await unregisterOther(handlerInput.value);
+    if (handlerInput.value === "dynamo") await runDynamo(wisp, target);
     else await runScramjet(wisp, target);
     log(`Loading ${target}`);
   } catch (error) {

@@ -1,3 +1,5 @@
+importScripts(self.location.pathname.replace(/\/vendor\/dynamo\/sw-croak\.js.*$/, "/vendor/croak/croak.iife.js"));
+
 const swParams = new URL(self.location.href).searchParams;
 const croakEndpoint = swParams.get("endpoint");
 const dynamoHTTPRelay = `${self.location.origin}/dynamo/r`;
@@ -6,16 +8,14 @@ let croakPromise = null;
 
 function getCroak() {
   if (!croakEndpoint) return Promise.reject(new Error("No Wisp endpoint configured for Croak."));
-  croakPromise ??= import("/vendor/croak/croak.wasm.js")
-    .then(async ({ Croak }) => {
-      const croak = new Croak({ endpoint: croakEndpoint });
-      await croak.init();
-      return croak;
-    })
-    .catch((error) => {
-      croakPromise = null;
-      throw error;
-    });
+  croakPromise ??= Promise.resolve().then(async () => {
+    const croak = new self.Croak({ endpoint: croakEndpoint });
+    await croak.init();
+    return croak;
+  }).catch((error) => {
+    croakPromise = null;
+    throw error;
+  });
   return croakPromise;
 }
 
