@@ -4,6 +4,8 @@
 !/tools/build/
 build-wasm-full-work/
 vendor/
+!/docs/demo/vendor/
+!/docs/demo/vendor/**
 node_modules/
 CMakeFiles/
 .ninja_deps
@@ -25,6 +27,7 @@ CMakeUserPresets.json
 *.dylib
 *.wasm
 *.opt.wasm
+!/docs/demo/vendor/**/*.wasm
 *.log
 
 # Generated dist artifacts (regenerated from committed sources)
