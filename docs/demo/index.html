@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxy engine demo</title>
+<style>
+body { font-family: sans-serif; margin: 24px; color: #222; background: #fff; }
+main { max-width: 720px; }
+label { display: block; margin: 12px 0; }
+select, input { display: block; margin-top: 4px; padding: 6px; width: 100%; box-sizing: border-box; font: inherit; }
+button { margin: 8px 0; padding: 8px 16px; font: inherit; }
+pre { padding: 10px; background: #f4f4f4; border: 1px solid #ddd; white-space: pre-wrap; }
+iframe { width: 100%; height: 65vh; border: 1px solid #ddd; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Proxy engine demo</h1>
+<p>GitHub Pages has no relay. Enter your own Wisp endpoint to load a page.</p>
+<form id="form">
+<label>Engine
+<select id="engine">
+<option value="scramjet">Scramjet</option>
+<option value="dynamo">Dynamo</option>
+</select>
+</label>
+<label id="transport-row">Transport
+<select id="transport">
+<option value="libcurl">libcurl.js</option>
+<option value="epoxy">epoxy</option>
+<option value="croak">Croak</option>
+</select>
+</label>
+<label>Relay endpoint
+<input id="endpoint" type="text" spellcheck="false" autocomplete="off">
+</label>
+<label>Target URL
+<input id="target" type="text" value="https://example.org/" spellcheck="false" autocomplete="off">
+</label>
+<button type="submit" id="go">Go</button>
+</form>
+<pre id="status"></pre>
+<div id="view-box"></div>
+</main>
+<script src="/vendor/scramjet/scramjet.all.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
